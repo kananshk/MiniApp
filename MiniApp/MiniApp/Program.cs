@@ -26,6 +26,9 @@ internal sealed class ConsoleMenu
 
 	public void Run()
 	{
+		Console.Title = "Shop Application";
+		Console.CursorVisible = true;
+
 		while (true)
 		{
 			PrintMenu();
@@ -33,7 +36,7 @@ internal sealed class ConsoleMenu
 
 			if (choice == 0)
 			{
-				Console.WriteLine("Proqramdan çıxıldı.");
+				WriteMessage("Proqramdan çıxıldı.", ConsoleColor.Yellow);
 				return;
 			}
 
@@ -43,14 +46,14 @@ internal sealed class ConsoleMenu
 			}
 			catch (ShopException exception)
 			{
-				Console.WriteLine($"Xəta: {exception.Message}");
+				WriteMessage($"Xəta: {exception.Message}", ConsoleColor.Red);
 			}
 			catch (Exception exception)
 			{
-				Console.WriteLine($"Gözlənilməyən xəta: {exception.Message}");
+				WriteMessage($"Gözlənilməyən xəta: {exception.Message}", ConsoleColor.Red);
 			}
 
-			Console.WriteLine("\nDavam etmək üçün Enter düyməsini basın...");
+			WriteMessage("\nDavam etmək üçün Enter düyməsini basın...", ConsoleColor.DarkGray);
 			Console.ReadLine();
 		}
 	}
@@ -114,19 +117,19 @@ internal sealed class ConsoleMenu
 	private void CreateCategory()
 	{
 		var category = _categoryService.CreateCategory(ReadText("Kateqoriya adı: "));
-		Console.WriteLine($"Kateqoriya yaradıldı. Id: {category.Id}");
+		WriteMessage($"Kateqoriya yaradıldı. Id: {category.Id}", ConsoleColor.Green);
 	}
 
 	private void UpdateCategory()
 	{
 		var category = _categoryService.UpdateCategory(ReadId(), ReadText("Yeni ad: "));
-		Console.WriteLine($"Kateqoriya yeniləndi. Id: {category.Id}");
+		WriteMessage($"Kateqoriya yeniləndi. Id: {category.Id}", ConsoleColor.Green);
 	}
 
 	private void DeleteCategory()
 	{
 		_categoryService.DeleteCategoryById(ReadId());
-		Console.WriteLine("Kateqoriya silindi.");
+		WriteMessage("Kateqoriya silindi.", ConsoleColor.Green);
 	}
 
 	private void ShowCategory()
@@ -142,7 +145,7 @@ internal sealed class ConsoleMenu
 			ReadNonNegativeInt("Say: "),
 			ReadNonNegativeDecimal("Qiymət: "),
 			ReadId("Kateqoriya Id: "));
-		Console.WriteLine($"Məhsul yaradıldı. Id: {product.Id}");
+		WriteMessage($"Məhsul yaradıldı. Id: {product.Id}", ConsoleColor.Green);
 	}
 
 	private void UpdateProduct()
@@ -153,34 +156,68 @@ internal sealed class ConsoleMenu
 			ReadNonNegativeInt("Yeni say: "),
 			ReadNonNegativeDecimal("Yeni qiymət: "),
 			ReadId("Yeni kateqoriya Id: "));
-		Console.WriteLine($"Məhsul yeniləndi. Id: {product.Id}");
+		WriteMessage($"Məhsul yeniləndi. Id: {product.Id}", ConsoleColor.Green);
 	}
 
 	private static void PrintMenu()
 	{
 		Console.Clear();
-		Console.WriteLine("=== SHOP APPLICATION ===");
-		Console.WriteLine("1. Kateqoriya yarat");
-		Console.WriteLine("2. Kateqoriyanı yenilə");
-		Console.WriteLine("3. Kateqoriyanı Id ilə sil");
-		Console.WriteLine("4. Kateqoriyanı Id ilə göstər");
-		Console.WriteLine("5. Kateqoriyaları ada görə sırala");
-		Console.WriteLine("6. Kateqoriyaları ada görə axtar");
-		Console.WriteLine("7. Bütün kateqoriyaları göstər");
-		Console.WriteLine("8. Məhsul yarat");
-		Console.WriteLine("9. Məhsulu yenilə");
-		Console.WriteLine("10. Məhsulu Id ilə sil");
-		Console.WriteLine("11. Məhsulu Id ilə göstər");
-		Console.WriteLine("12. Məhsulları ada görə axtar");
-		Console.WriteLine("13. Məhsulları kateqoriyaya görə filtrlə");
-		Console.WriteLine("14. Məhsulları qiymətə görə sırala");
-		Console.WriteLine("15. Bütün məhsulları göstər");
-		Console.WriteLine("0. Çıxış");
+
+		Console.ForegroundColor = ConsoleColor.Cyan;
+		Console.WriteLine("╔══════════════════════════════════════════════════════════╗");
+		Console.WriteLine("║                 S H O P   A P P                          ║");
+		Console.WriteLine("║              Məhsul idarəetmə sistemi                    ║");
+		Console.WriteLine("╚══════════════════════════════════════════════════════════╝");
+		Console.ResetColor();
+		Console.WriteLine();
+
+		Console.ForegroundColor = ConsoleColor.DarkYellow;
+		Console.WriteLine("                KATEQORİYA ƏMƏLİYYATLARI");
+		Console.ResetColor();
+		WriteMenuItem("1", "Kateqoriya yarat");
+		WriteMenuItem("2", "Kateqoriyanı yenilə");
+		WriteMenuItem("3", "Kateqoriyanı Id ilə sil");
+		WriteMenuItem("4", "Kateqoriyanı Id ilə göstər");
+		WriteMenuItem("5", "Kateqoriyaları ada görə sırala");
+		WriteMenuItem("6", "Kateqoriyaları ada görə axtar");
+		WriteMenuItem("7", "Bütün kateqoriyaları göstər");
+
+		Console.WriteLine();
+		Console.ForegroundColor = ConsoleColor.DarkGreen;
+		Console.WriteLine("                MƏHSUL ƏMƏLİYYATLARI");
+		Console.ResetColor();
+		WriteMenuItem("8", "Məhsul yarat");
+		WriteMenuItem("9", "Məhsulu yenilə");
+		WriteMenuItem("10", "Məhsulu Id ilə sil");
+		WriteMenuItem("11", "Məhsulu Id ilə göstər");
+		WriteMenuItem("12", "Məhsulları ada görə axtar");
+		WriteMenuItem("13", "Məhsulları kateqoriyaya görə filtrlə");
+		WriteMenuItem("14", "Məhsulları qiymətə görə sırala");
+		WriteMenuItem("15", "Bütün məhsulları göstər");
+
+		Console.WriteLine();
+		Console.ForegroundColor = ConsoleColor.Yellow;
+		Console.WriteLine("                0. Çıxış");
+		Console.ResetColor();
+		Console.WriteLine();
+	}
+
+	private static void WriteMenuItem(string number, string text)
+	{
+		Console.ForegroundColor = ConsoleColor.White;
+		Console.Write("  [");
+		Console.ForegroundColor = ConsoleColor.Cyan;
+		Console.Write(number);
+		Console.ForegroundColor = ConsoleColor.White;
+		Console.WriteLine($"] {text}");
+		Console.ResetColor();
 	}
 
 	private static string ReadText(string prompt)
 	{
+		Console.ForegroundColor = ConsoleColor.Magenta;
 		Console.Write(prompt);
+		Console.ResetColor();
 		return Console.ReadLine() ?? string.Empty;
 	}
 
@@ -198,7 +235,7 @@ internal sealed class ConsoleMenu
 				return value;
 			}
 
-			Console.WriteLine("Düzgün tam ədəd daxil edin.");
+			WriteMessage("Düzgün tam ədəd daxil edin.", ConsoleColor.Red);
 		}
 	}
 
@@ -211,7 +248,7 @@ internal sealed class ConsoleMenu
 			{
 				return value;
 			}
-			Console.WriteLine("Dəyər mənfi ola bilməz.");
+			WriteMessage("Dəyər mənfi ola bilməz.", ConsoleColor.Red);
 		}
 	}
 
@@ -223,7 +260,7 @@ internal sealed class ConsoleMenu
 			{
 				return value;
 			}
-			Console.WriteLine("Sıfır və ya müsbət qiymət daxil edin.");
+			WriteMessage("Sıfır və ya müsbət qiymət daxil edin.", ConsoleColor.Red);
 		}
 	}
 
@@ -243,7 +280,9 @@ internal sealed class ConsoleMenu
 
 	private static void PrintCategory(Category category)
 	{
+		Console.ForegroundColor = ConsoleColor.DarkYellow;
 		Console.WriteLine($"Id: {category.Id} | Ad: {category.Name} | Yaradılma tarixi: {category.CreatedDate:dd.MM.yyyy HH:mm:ss}");
+		Console.ResetColor();
 	}
 
 	private static void PrintProducts(IReadOnlyList<Product> products)
@@ -262,6 +301,15 @@ internal sealed class ConsoleMenu
 
 	private static void PrintProduct(Product product)
 	{
+		Console.ForegroundColor = ConsoleColor.Green;
 		Console.WriteLine($"Id: {product.Id} | Ad: {product.Name} | Say: {product.Count} | Qiymət: {product.Price:0.00} | Kateqoriya: {product.Category.Name} | Yaradılma tarixi: {product.CreatedDate:dd.MM.yyyy HH:mm:ss}");
+		Console.ResetColor();
+	}
+
+	private static void WriteMessage(string message, ConsoleColor color)
+	{
+		Console.ForegroundColor = color;
+		Console.WriteLine(message);
+		Console.ResetColor();
 	}
 }

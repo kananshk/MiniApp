@@ -29,3 +29,4 @@ C:\Users\Kenko\Desktop\Mini layihe\MiniApp\MiniApp\obj\Debug\net10.0\MiniApp.pdb
 C:\Users\Kenko\Desktop\Mini layihe\MiniApp\MiniApp\obj\Debug\net10.0\MiniApp.genruntimeconfig.cache
 C:\Users\Kenko\Desktop\Mini layihe\MiniApp\MiniApp\obj\Debug\net10.0\ref\MiniApp.dll
 C:\Users\Kenko\Desktop\Mini layihe\MiniApp\MiniApp\obj\Debug\net10.0\MiniApp.csproj.Up2Date
+C:\Users\Kenko\Desktop\Mini layihe\MiniApp\MiniApp\obj\Debug\net10.0\MiniApp.sourcelink.json
